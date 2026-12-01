@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ХАКЕР vs ШТАБ — два ПК</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="room">
+
+  <header class="room-head">
+    <h1>🖥️ ХАКЕР <span class="vs">vs</span> 🏢 ШТАБ</h1>
+    <div class="mission" id="mission">Цель: —</div>
+  </header>
+
+  <div class="desks">
+
+    <!-- ================= ПК 1: ХАКЕР ================= -->
+    <section class="pc pc-hacker">
+      <div class="pc-frame">
+        <div class="pc-label">💻 ПК 1 — ХАКЕР <span class="tag">мастер-класс</span></div>
+        <div class="screen screen-hacker">
+          <div class="term-out" id="termOut"></div>
+          <div class="term-input-row">
+            <span class="prompt">root@kali:~#</span>
+            <input id="cmdInput" autocomplete="off" spellcheck="false" placeholder="nmap 192.168.x.x">
+          </div>
+        </div>
+      </div>
+      <div class="quick">
+        <button data-cmd="nmap">nmap</button>
+        <button data-cmd="hydra">hydra</button>
+        <button data-cmd="ssh">ssh</button>
+        <button data-cmd="find">find</button>
+        <button data-cmd="cat">cat</button>
+        <button data-cmd="__reset" class="danger">↻ новая цель</button>
+      </div>
+    </section>
+
+    <!-- ================= ПК 2: ШТАБ ================= -->
+    <section class="pc pc-hq">
+      <div class="pc-frame">
+        <div class="pc-label">🏢 ПК 2 — СЕРВЕР ШТАБА <span class="tag">защита</span></div>
+        <div class="screen screen-hq">
+          <div class="hq-status">
+            <div class="hq-row"><span>ЦЕЛЬ</span><b id="hqTarget">—</b></div>
+            <div class="hq-row"><span>СТАТУС</span><b id="hqState">ОЖИДАНИЕ</b></div>
+            <div class="hq-row"><span>ТРЕВОГА</span><b id="hqAlert">0%</b></div>
+            <div class="alert-bar"><div class="alert-fill" id="alertFill"></div></div>
+          </div>
+          <div class="hq-log" id="hqLog"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <details class="prompt-box">
+    <summary>🎓 Промт Хакера (мастер-класс) — нажми, чтобы раскрыть</summary>
+    <pre id="hackerPrompt"></pre>
+  </details>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
