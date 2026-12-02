@@ -166,6 +166,7 @@ function executeHackCommand(command) {
       termWrite(`\n[!] ALERT LEVEL: 100% — SYSTEM LOCKDOWN`, "err");
       termWrite(`[!] Соединение с ${oldIP} разорвано. Блокировка 10 сек. Данные цели перегенерированы.`, "err");
       gs = newGameState();
+      gs.lockdowns = prevLockdowns + 1;
       refreshHQ();
       startLockdown();
       return;
