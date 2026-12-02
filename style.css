@@ -251,6 +251,21 @@ body {
   color: #8fb0cc;
 }
 
+/* ---- Инструкция «Как играть» ---- */
+.guide { border-color: #1a4a6a; }
+.guide summary { color: var(--hq); }
+.guide-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+.guide-col h3 { font-size: 14px; margin-bottom: 8px; color: #eaf6ff; }
+.guide-col ol, .guide-col ul { margin: 0 0 8px 18px; font-size: 12.5px; line-height: 1.7; color: #9fc4e0; }
+.guide-col p { font-size: 12.5px; line-height: 1.6; color: #8fb0cc; }
+.guide-col .warn { color: #ffd54a; }
+@media (max-width: 820px) { .guide-body { grid-template-columns: 1fr; } }
+
 /* ---- Мобильный: ПК друг под другом ---- */
 @media (max-width: 820px) {
   .desks { grid-template-columns: 1fr; }
