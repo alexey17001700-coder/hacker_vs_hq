@@ -65,7 +65,13 @@ function newGameState() {
     discoveredPorts: false,
     foundPassword: false,
     connected: false,
-    foundFlag: false
+    foundFlag: false,
+    // --- 🛡 активная защита Штаба ---
+    defenseEnergy: 100,
+    firewallActive: false,
+    honeypotArmed: false,
+    defensesHeld: 0,
+    lockdowns: 0
   };
 }
 
