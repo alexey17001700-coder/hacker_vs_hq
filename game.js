@@ -375,9 +375,11 @@ const DEFENSE = {
   firewall: { cost: 25, cd: 6000 },
   password: { cost: 30, cd: 8000 },
   honeypot: { cost: 20, cd: 10000 },
+  decoy:    { cost: 30, cd: 11000 },
+  idps:     { cost: 15, cd: 5000 },
   calm:     { cost: 40, cd: 12000 }
 };
-const defenseCd = { firewall: 0, password: 0, honeypot: 0, calm: 0 };
+const defenseCd = { firewall: 0, password: 0, honeypot: 0, decoy: 0, idps: 0, calm: 0 };
 
 function defenseAction(kind) {
   const cfg = DEFENSE[kind];
