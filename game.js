@@ -203,6 +203,12 @@ function executeHackCommand(command) {
       hqWrite(`🍯 Honeypot ${gs.honeypotPort} поймал брутфорс! Двойной рост тревоги.`, "l-bad");
       termWrite(`[!] Порт ${gs.honeypotPort} — ЛОВУШКА. Трассировка усилена.`, "err");
       gs.alertLevel = Math.min(100, gs.alertLevel + 20);
+      if (gs.honeypotArmed) {
+        gs.honeypotArmed = false;
+        gs.defensesHeld++;
+        gs.alertLevel = Math.min(100, gs.alertLevel + 20);
+        hqWrite(`🍯 Взведённый honeypot сработал — двойная тревога!`, "l-bad");
+      }
       return raiseAlert();
     }
     // явное совпадение с паролем
