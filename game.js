@@ -417,6 +417,20 @@ function defenseAction(kind) {
     gs.honeypotArmed = true;
     hqWrite(`🍯 Honeypot взведён: брутфорс по порту-ловушке даст двойную тревогу.`, "l-ok");
 
+  } else if (kind === "decoy") {
+    gs.decoyActive = true;
+    hqWrite(`🎭 Декой-флаг подложен: приманка замаскирована под настоящий флаг.`, "l-ok");
+
+  } else if (kind === "idps") {
+    gs.idpsActive = true;
+    hqWrite(`⚡ IDPS-анализ включён: любая ошибка хакера теперь +40% тревоги (15 сек).`, "l-ok");
+    setTimeout(() => {
+      if (!gs) return;
+      gs.idpsActive = false;
+      hqWrite(`⚡ IDPS-анализ завершён.`, "l-info");
+      refreshHQ();
+    }, 15000);
+
   } else if (kind === "calm") {
     gs.alertLevel = Math.max(0, gs.alertLevel - 20);
     hqWrite(`📉 Тревога снижена на 20% (срабатывание списано как ложное).`, "l-ok");
