@@ -161,6 +161,7 @@ function executeHackCommand(command) {
       gs.isBlocked = true;
       gs.blockedUntil = Date.now() + 10000;
       const oldIP = gs.targetIP;
+      const prevLockdowns = gs.lockdowns || 0;
       hqWrite(`🛑 SYSTEM LOCKDOWN! Соединение с ${oldIP} разорвано. Трассировка активна.`, "l-bad");
       termWrite(`\n[!] ALERT LEVEL: 100% — SYSTEM LOCKDOWN`, "err");
       termWrite(`[!] Соединение с ${oldIP} разорвано. Блокировка 10 сек. Данные цели перегенерированы.`, "err");
