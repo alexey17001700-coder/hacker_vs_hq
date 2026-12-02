@@ -280,7 +280,14 @@ function executeHackCommand(command) {
       termWrite(`[!] Нет активного SSH-соединения.`, "err");
       return raiseAlert();
     }
-    if (lower.includes(gs.flagPath.toLowerCase()) || lower.includes("flag")) {
+    if (gs.decoyActive && lower.includes(gs.decoyPath.toLowerCase())) {
+      gs.decoyActive = false;
+      termWrite(`FLAG{decoy_fake_${randInt(100000, 999999)}}`, "err");
+      termWrite(`[!] Это ЛОЖНЫЙ флаг — приманка Штаба! Цель НЕ взломана.`, "err");
+      hqWrite(`🎭 Хакер попался на декой-флаг. Настоящий флаг не тронут.`, "l-ok");
+      return raiseAlert();
+    }
+    if (lower.includes(gs.flagPath.toLowerCase()) || (!gs.decoyActive && lower.includes("flag"))) {
       gs.foundFlag = true;
       termWrite(`FLAG{sim_${randInt(100000, 999999)}_access_granted}`, "flag");
       termWrite(`[✓] ЦЕЛЬ ВЗЛОМАНА. Миссия выполнена.`, "ok");
