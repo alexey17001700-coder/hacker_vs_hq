@@ -70,6 +70,9 @@ function newGameState() {
     defenseEnergy: 100,
     firewallActive: false,
     honeypotArmed: false,
+    idpsActive: false,
+    decoyActive: false,
+    decoyPath: `/root/flags/flag_${randInt(5000, 9999)}.txt`,
     defensesHeld: 0,
     lockdowns: 0
   };
