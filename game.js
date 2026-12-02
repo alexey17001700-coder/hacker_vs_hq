@@ -158,8 +158,9 @@ function executeHackCommand(command) {
 
   // рост тревоги на 20%; при 100% — блокировка и сброс
   const raiseAlert = () => {
-    gs.alertLevel = Math.min(100, gs.alertLevel + 20);
-    hqWrite(`⚠ Обнаружена подозрительная активность. ALERT LEVEL: ${gs.alertLevel}%`, "l-warn");
+    const step = gs.idpsActive ? 40 : 20;
+    gs.alertLevel = Math.min(100, gs.alertLevel + step);
+    hqWrite(`⚠ Обнаружена подозрительная активность${gs.idpsActive ? " (IDPS-анализ: +40%)" : ""}. ALERT LEVEL: ${gs.alertLevel}%`, "l-warn");
     if (gs.alertLevel >= 100) {
       gs.isBlocked = true;
       gs.blockedUntil = Date.now() + 10000;
