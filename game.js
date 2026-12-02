@@ -143,6 +143,16 @@ function executeHackCommand(command) {
     gs.isBlocked = false;
   }
 
+  // 🛡 firewall Штаба — отбивает одну команду хакера
+  if (gs.firewallActive) {
+    gs.firewallActive = false;
+    gs.defensesHeld++;
+    termWrite(`[!] Connection refused — firewall Штаба отклонил запрос.`, "err");
+    hqWrite(`🛡 FIREWALL: команда хакера отбита. Заряд израсходован.`, "l-ok");
+    refreshHQ();
+    return;
+  }
+
   // рост тревоги на 20%; при 100% — блокировка и сброс
   const raiseAlert = () => {
     gs.alertLevel = Math.min(100, gs.alertLevel + 20);
