@@ -353,4 +353,71 @@ document.querySelectorAll(".quick button").forEach(btn => {
   });
 });
 
+/* =========================================
+   🛡 АКТИВНАЯ ЗАЩИТА ШТАБА (ПК 2)
+   ========================================= */
+const DEFENSE = {
+  firewall: { cost: 25, cd: 6000 },
+  password: { cost: 30, cd: 8000 },
+  honeypot: { cost: 20, cd: 10000 },
+  calm:     { cost: 40, cd: 12000 }
+};
+const defenseCd = { firewall: 0, password: 0, honeypot: 0, calm: 0 };
+
+function defenseAction(kind) {
+  const cfg = DEFENSE[kind];
+  if (!cfg || !gs) return;
+  const now = Date.now();
+
+  if (now < defenseCd[kind]) {
+    hqWrite(`⏳ Действие на перезарядке (${Math.ceil((defenseCd[kind] - now) / 1000)} сек).`, "l-warn");
+    return;
+  }
+  if (gs.defenseEnergy < cfg.cost) {
+    hqWrite(`🔋 Недостаточно ресурса защиты (нужно ${cfg.cost}%).`, "l-warn");
+    return;
+  }
+  gs.defenseEnergy -= cfg.cost;
+  defenseCd[kind] = now + cfg.cd;
+
+  if (kind === "firewall") {
+    gs.firewallActive = true;
+    hqWrite(`🛡 FIREWALL взведён: следующая команда хакера будет отбита.`, "l-ok");
+
+  } else if (kind === "password") {
+    gs.sshPassword = randomPassword();
+    if (gs.foundPassword || gs.connected) {
+      gs.foundPassword = false;
+      gs.connected = false;
+      gs.defensesHeld++;
+      hqWrite(`🔄 Пароль root сменён. Подобранный пароль аннулирован, сессия разорвана.`, "l-ok");
+      termWrite(`[!] Сервер разорвал сессию: администратор сменил пароль.`, "err");
+    } else {
+      hqWrite(`🔄 Профилактическая смена пароля root.`, "l-info");
+    }
+
+  } else if (kind === "honeypot") {
+    gs.honeypotArmed = true;
+    hqWrite(`🍯 Honeypot взведён: брутфорс по порту-ловушке даст двойную тревогу.`, "l-ok");
+
+  } else if (kind === "calm") {
+    gs.alertLevel = Math.max(0, gs.alertLevel - 20);
+    hqWrite(`📉 Тревога снижена на 20% (срабатывание списано как ложное).`, "l-ok");
+  }
+  refreshHQ();
+}
+
+/* регенерация ресурса защиты: +2% в секунду */
+setInterval(() => {
+  if (!gs) return;
+  if (gs.defenseEnergy < 100) {
+    gs.defenseEnergy = Math.min(100, gs.defenseEnergy + 2);
+    refreshHQ();
+  }
+}, 1000);
+
+document.querySelectorAll(".defense button").forEach(btn => {
+  btn.addEventListener("click", () => defenseAction(btn.dataset.def));
+});
+
 resetGame();
