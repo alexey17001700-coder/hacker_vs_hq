@@ -330,14 +330,7 @@ function startLockdown() {
 function runCommand(raw) {
   const cmd = String(raw || "").trim();
   if (!cmd) return;
-  if (cmd === "__reset") { /* ---------- приветственная инструкция ---------- */
-const intro = document.getElementById("introOverlay");
-const introBtn = document.getElementById("introStart");
-if (introBtn) introBtn.addEventListener("click", () => intro.classList.add("hidden"));
-const helpBtn = document.getElementById("helpBtn");
-if (helpBtn) helpBtn.addEventListener("click", () => intro.classList.remove("hidden"));
-
-resetGame(); return; }
+  if (cmd === "__reset") { resetGame(); return; }
   termWrite(`root@kali:~# ${cmd}`, "cmd");
   hqWrite(`📥 Входящая команда от хакера: ${cmd}`, "l-info");
   executeHackCommand(cmd);
