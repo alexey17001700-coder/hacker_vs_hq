@@ -219,6 +219,21 @@ body {
 .quick button.danger { color: var(--danger); border-color: #5a1a1a; background: #1a0d0d; }
 .quick button.danger:hover { background: #3a1212; box-shadow: 0 0 12px rgba(255,59,59,0.3); }
 
+/* ---- Кнопки защиты Штаба ---- */
+.defense { display: flex; flex-wrap: wrap; gap: 8px; }
+.defense button {
+  background: #0b1a26;
+  color: var(--hq);
+  border: 1px solid #1a4a6a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.defense button:hover { background: #123047; box-shadow: 0 0 12px rgba(56,189,248,0.35); }
+
 /* ---- Промт ---- */
 .prompt-box {
   margin-top: 18px;
