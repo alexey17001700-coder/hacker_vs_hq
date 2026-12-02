@@ -127,6 +127,10 @@ function refreshHQ() {
   if (fw) { fw.textContent = gs.firewallActive ? "АКТИВЕН" : "выкл"; fw.className = gs.firewallActive ? "warn" : ""; }
   const hp = document.getElementById("hpState");
   if (hp) { hp.textContent = gs.honeypotArmed ? "ВЗВЕДЁН" : "спит"; hp.className = gs.honeypotArmed ? "warn" : ""; }
+  const dc = document.getElementById("dcState");
+  if (dc) { dc.textContent = gs.decoyActive ? "АКТИВНА" : "нет"; dc.className = gs.decoyActive ? "warn" : ""; }
+  const idp = document.getElementById("idpsState");
+  if (idp) { idp.textContent = gs.idpsActive ? "АКТИВЕН" : "выкл"; idp.className = gs.idpsActive ? "warn" : ""; }
   const held = document.getElementById("hqHeld");
   if (held) held.textContent = gs.defensesHeld;
 }
