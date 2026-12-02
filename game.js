@@ -113,6 +113,19 @@ function refreshHQ() {
   else { stateEl.textContent = "ОЖИДАНИЕ"; stateEl.className = ""; }
 
   document.getElementById("mission").textContent = "Цель: " + gs.targetIP;
+
+  // --- 🛡 панель защиты Штаба ---
+  const energy = Math.round(gs.defenseEnergy);
+  const eFill = document.getElementById("energyFill");
+  if (eFill) eFill.style.width = energy + "%";
+  const eVal = document.getElementById("hqEnergy");
+  if (eVal) eVal.textContent = energy + "%";
+  const fw = document.getElementById("fwState");
+  if (fw) { fw.textContent = gs.firewallActive ? "АКТИВЕН" : "выкл"; fw.className = gs.firewallActive ? "warn" : ""; }
+  const hp = document.getElementById("hpState");
+  if (hp) { hp.textContent = gs.honeypotArmed ? "ВЗВЕДЁН" : "спит"; hp.className = gs.honeypotArmed ? "warn" : ""; }
+  const held = document.getElementById("hqHeld");
+  if (held) held.textContent = gs.defensesHeld;
 }
 
 /* ---------- движок (порт executeHackCommand из main.ts) ---------- */
