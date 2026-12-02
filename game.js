@@ -360,14 +360,7 @@ input.addEventListener("keydown", (e) => {
 document.querySelectorAll(".quick button").forEach(btn => {
   btn.addEventListener("click", () => {
     const c = btn.dataset.cmd;
-    if (c === "__reset") { /* ---------- приветственная инструкция ---------- */
-const intro = document.getElementById("introOverlay");
-const introBtn = document.getElementById("introStart");
-if (introBtn) introBtn.addEventListener("click", () => intro.classList.add("hidden"));
-const helpBtn = document.getElementById("helpBtn");
-if (helpBtn) helpBtn.addEventListener("click", () => intro.classList.remove("hidden"));
-
-resetGame(); return; }
+    if (c === "__reset") { resetGame(); return; }
     // подставляем IP цели в команду
     let full = c;
     if (c === "nmap") full = `nmap ${gs.targetIP}`;
