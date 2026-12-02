@@ -266,6 +266,10 @@ function executeHackCommand(command) {
       return raiseAlert();
     }
     termWrite(`Найден файл: ${gs.flagPath}`, "ok");
+    if (gs.decoyActive) {
+      termWrite(`Найден файл: ${gs.decoyPath}`, "ok");
+      termWrite(`[?] Обнаружено несколько совпадений — выбери верный файл.`, "err");
+    }
     hqWrite(`🔎 В системе ищут файл-флаг.`, "l-warn");
     return;
   }
